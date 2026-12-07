@@ -1,43 +1,50 @@
 ---
-
 interface Project {
   title: string;
+  description: string;
   image: string;
-  link: string;
-  preview: string;
+  link?: string; // source code
+  preview?: string; // live demo or write-up
   status: string;
 }
 
 const projects: Project[] = [
   {
-    title: "Project One",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+One",
-    link: "https://github.com",
-    preview: "https://example.com",
-    status: "Deployed",
+    title: "Optimising LLM Outputs via Prompt Engineering",
+    description:
+      "Honours dissertation: an automated Python pipeline benchmarking zero-shot, few-shot and chain-of-thought prompts on Llama-3.1-8B, plus a 12-person human evaluation. Few-shot won (30% vs 23% and 24%), and answer extraction proved as important as the prompt itself.",
+    image: "/dissertation.webp",
+    link: "https://github.com/AmmarZuhairBatah/Dissertation",
+    preview: "https://github.com/AmmarZuhairBatah/Dissertation#readme",
+    status: "Completed",
   },
   {
-    title: "Project Two",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+Two",
-    link: "https://github.com",
-    preview: "https://example.com",
-    status: "On Development",
+    title: "Personal Portfolio Website",
+    description:
+      "This site: a fast static portfolio built with Astro, React and Tailwind CSS, deployed to GitHub Pages with GitHub Actions.",
+    image: "/project-portfolio.webp",
+    link: "https://github.com/AmmarZuhairBatah/AmmarZuhairBatah.github.io",
+    preview: "https://ammarzuhairbatah.github.io",
+    status: "In progress",
   },
   {
-    title: "Project Three",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+Three",
-    link: "https://github.com",
-    preview: "https://example.com",
-    status: "Contributor",
+    title: "RAG App: Chat With Your Documents",
+    description:
+      "A retrieval-augmented generation app that answers questions about your own documents.",
+    image: "/project-rag.webp",
+    status: "Coming soon",
   },
   {
-    title: "Project Four",
-    image: "https://placehold.co/600x400/1a1a1a/ffffff?text=Project+Four",
-    link: "https://github.com",
-    preview: "https://example.com",
-    status: "Deployed",
+    title: "AI Automation Workflow",
+    description:
+      "An LLM-powered workflow that automates a repetitive task such as email triage or report generation.",
+    image: "/project-automation.webp",
+    status: "Coming soon",
   },
 ];
+
+const btn =
+  "size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]";
 ---
 
 <section
@@ -52,32 +59,35 @@ const projects: Project[] = [
       {
         projects.map((project) => (
           <div class="group">
-            <a
-              href={project.preview}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block"
-            >
-              <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+            <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
+              <img
+                src={project.image}
+                alt={project.title}
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-48 md:h-72 object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="flex items-start gap-4 px-3">
+              <div class="flex-grow">
+                <h4 class="text-2xl font-semibold">{project.title}</h4>
+                <span class="py-1 text-sm text-[var(--sec)]">
+                  {project.status}
+                </span>
+                <p class="mt-2 text-sm text-[var(--white-icon)]">
+                  {project.description}
+                </p>
               </div>
-              <div class="flex items-center px-3">
-                <div class="flex-grow">
-                  <h4 class="text-2xl font-semibold">{project.title}</h4>
-                  <span class="py-1 text-sm text-[var(--white-icon)]">
-                    {project.status}
-                  </span>
-                </div>
-                <div class="flex gap-2 ml-auto">
+              <div class="flex gap-2 ml-auto shrink-0">
+                {project.link && (
                   <a
                     target="_blank"
+                    rel="noopener noreferrer"
                     href={project.link}
-                    aria-label="GitHub"
-                    class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+                    aria-label={`Source code for ${project.title}`}
+                    class={btn}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -88,11 +98,14 @@ const projects: Project[] = [
                       <path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" />
                     </svg>
                   </a>
+                )}
+                {project.preview && (
                   <a
                     target="_blank"
+                    rel="noopener noreferrer"
                     href={project.preview}
-                    aria-label="Preview"
-                    class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+                    aria-label={`Open ${project.title}`}
+                    class={btn}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -103,17 +116,18 @@ const projects: Project[] = [
                       <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
                     </svg>
                   </a>
-                </div>
+                )}
               </div>
-            </a>
+            </div>
           </div>
         ))
       }
     </div>
     <a
       target="_blank"
-      href="https://github.com"
-      aria-label="GitHub"
+      rel="noopener noreferrer"
+      href="https://github.com/AmmarZuhairBatah"
+      aria-label="More projects on GitHub"
       class="w-full flex items-center justify-center gap-2 mt-9 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-full bg-[#1414149c] hover:bg-[var(--white-icon-tr)] hover:scale-105"
     >
       <span class="md:text-lg text-md">More projects on</span>

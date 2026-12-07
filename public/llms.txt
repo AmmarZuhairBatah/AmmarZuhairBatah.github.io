@@ -1,35 +1,13 @@
-# Portfolio
+# Ammar Zuhair
 
-> Open-source personal portfolio template for developers, built with Astro, React, and Tailwind CSS.
-> Designed to be cloned, customized, and deployed with minimal configuration; includes a working
-> contact form, a Spotify album embed, and a Firebase-backed like counter.
+> Portfolio of Ammar Zuhair Batah, a BSc (Hons) Computer Systems graduate (Heriot-Watt University Dubai, 2026) based in Sharjah, UAE. Prompt engineer building AI automation workflows, agents and data dashboards.
 
-Built as an Astro static site with React islands for interactive components. Requires Node.js >= 20
-and pnpm >= 9. External services needed for full functionality: a Formspree account (contact form)
-and a Firebase project (like counter). Spotify embed is a plain HTML iframe--no API key required.
+## Projects
 
-## Docs
+- [Optimising LLM Outputs via Prompt Engineering](https://github.com/AmmarZuhairBatah/Dissertation): Honours dissertation. Automated Python pipeline (Groq API, Llama-3.1-8B) benchmarking zero-shot, few-shot and chain-of-thought prompts on GSM8K (300 API calls), plus a 12-participant human evaluation. Few-shot scored best (30% vs 23% and 24%).
 
-- [README](https://github.com/Gothsec/Portfolio/blob/main/README.md): setup instructions, configuration guides for Spotify and Formspree, project structure, and deployment notes
-- [Spotify configuration guide](https://github.com/Gothsec/Portfolio/blob/main/README.md#show-your-favorite-spotify-album-or-your-own-): how to embed a Spotify album via iframe in `src/components/footer.astro`
-- [Formspree configuration guide](https://github.com/Gothsec/Portfolio/blob/main/README.md#set-up-contact-form-formspree-): how to wire the contact form in `src/components/contact.astro` to a Formspree endpoint
-- [Live demo](https://darkminimal.vercel.app): deployed instance of the portfolio
-- [Astro Themes listing](https://astro.build/themes/details/dark-minimal/): official theme entry
+## Links
 
-## Stack
-
-- **Astro** -- static site generator and component orchestrator
-- **React 19** -- interactive islands (LetterGlitch animation, LikeButton, SkillsList)
-- **Tailwind CSS** -- utility-first styling
-- **TypeScript** -- type checking across `.astro` and `.tsx` files
-- **Firebase / Firestore** -- realtime like counter with optimistic UI updates
-- **Formspree** -- serverless contact form backend
-- **Montserrat** (Fontsource variable) -- primary typeface
-- **OGL** -- WebGL utility used by the LetterGlitch canvas effect
-- **pnpm** -- package manager (enforced via `only-allow`)
-
-## Optional
-
-- [MIT License](https://opensource.org/licenses/mit): copyright 2026 Oscar Hernandez; attribution required on redistribution
-- [GitHub repository](https://github.com/Gothsec/Portfolio): source code, issues, and pull requests
-- [ReactBits Showcase](https://www.reactbits.dev/showcase): LetterGlitch component origin
+- GitHub: https://github.com/AmmarZuhairBatah
+- LinkedIn: https://www.linkedin.com/in/ammar-zuhair-b37878380
+- Resume: https://ammarzuhairbatah.github.io/resume.pdf

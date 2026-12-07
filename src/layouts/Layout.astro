@@ -4,20 +4,25 @@ interface Props {
 }
 
 const { title } = Astro.props;
+
+// Change this one line if your live address is different.
+const siteUrl = "https://ammarzuhairbatah.github.io";
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>{title} | Portfolio</title>
+    <title>{title}</title>
     <meta
       name="description"
-      content="Your Name - Software Developer building interactive and seamless digital experiences with cutting-edge frontend development."
+      content="Ammar Zuhair - Prompt Engineering, data analysis, dashboards and AI automation projects."
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href="https://darkminimal.vercel.app/" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#101010" />
+    <link rel="canonical" href={siteUrl + "/"} />
 
     <link
       rel="preload"
@@ -29,40 +34,50 @@ const { title } = Astro.props;
 
     <meta
       property="og:title"
-      content="Your Name | Software Developer"
+      content="Ammar Zuhair | Prompt Engineer"
     />
     <meta
       property="og:description"
-      content="Portfolio of Your Name, Software Developer specializing in frontend and interactive experiences."
+      content="Portfolio of Ammar Zuhair, prompt engineer specializing in AI automation."
     />
-    <meta
-      property="og:image"
-      content="https://darkminimal.vercel.app/og.image.png"
-    />
-    <meta property="og:url" content="https://darkminimal.vercel.app" />
+    <meta property="og:image" content={siteUrl + "/og.image.png"} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ammar Zuhair, Prompt Engineer" />
+    <meta property="og:url" content={siteUrl} />
     <meta property="og:type" content="website" />
     <meta
       property="og:site_name"
-      content="Your Name Portfolio"
+      content="Ammar Zuhair Portfolio"
     />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ammar Zuhair | Prompt Engineer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Ammar Zuhair, prompt engineer specializing in AI automation."
+    />
+    <meta name="twitter:image" content={siteUrl + "/og.image.png"} />
 
     <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-      {
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": "Your Name",
-        "alternateName": "Your Name",
-        "url": "https://darkminimal.vercel.app",
-        "image": "https://darkminimal.vercel.app/og.image.png",
-        "sameAs": [
-          "https://github.com",
-          "https://linkedin.com"
+        name: "Ammar Zuhair",
+        alternateName: "Ammar Zuhair Batah",
+        url: siteUrl,
+        image: siteUrl + "/og.image.png",
+        sameAs: [
+          "https://github.com/AmmarZuhairBatah",
+          "https://www.linkedin.com/in/ammar-zuhair-b37878380",
         ],
-        "jobTitle": "Software Developer",
-        "description": "Software Developer building interactive and seamless digital experiences."
-      }
-    </script>
+        jobTitle: "Prompt Engineer",
+        description:
+          "Prompt engineer building AI automation workflows and data dashboards.",
+      })}
+    />
   </head>
   <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
     <slot />

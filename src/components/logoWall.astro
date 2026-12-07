@@ -1,19 +1,15 @@
 ---
 const technologies = [
-  "astro",
-  "vue",
-  "react",
-  "typeScript",
-  "tailwindcss",
-  "next",
-  "nodejs",
-  "HTML5",
-  "CSS3",
-  "javaScript",
-  "git",
-  "supabase",
-  "mysql",
-  "bash",
+  { icon: "python", label: "Python" },
+  { icon: "javaScript", label: "JavaScript" },
+  { icon: "mysql", label: "SQL" },
+  { icon: "HTML5", label: "HTML" },
+  { icon: "CSS3", label: "CSS" },
+  { icon: "git", label: "Git" },
+  { icon: "bash", label: "Bash" },
+  { icon: "huggingface", label: "Hugging Face" },
+  { icon: "astro", label: "Astro" },
+  { icon: "tailwindcss", label: "Tailwind CSS" },
 ];
 ---
 
@@ -29,8 +25,8 @@ const technologies = [
           aria-hidden={index >= technologies.length ? "true" : "false"}
         >
           <img
-            src={`/svg/${tech}.svg`}
-            alt={tech}
+            src={`/svg/${tech.icon}.svg`}
+            alt={tech.label}
             class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-60"
             width="30"
             height="30"
@@ -38,7 +34,7 @@ const technologies = [
             decoding="async"
           />
           <span class="text-lg font-medium text-[var(--white-icon)] whitespace-nowrap">
-            {tech.charAt(0).toUpperCase() + tech.slice(1)}
+            {tech.label}
           </span>
         </div>
       ))

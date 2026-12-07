@@ -1,7 +1,3 @@
-# robots.txt — https://darkminimal.vercel.app
-# https://www.robotstxt.org/robotstxt.html
-
+# robots.txt for https://ammarzuhairbatah.github.io
 User-agent: *
 Allow: /
-
-Sitemap: https://darkminimal.vercel.app/sitemap-index.xml

@@ -6,6 +6,8 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
+  // Live address on GitHub Pages
+  site: "https://ammarzuhairbatah.github.io",
   integrations: [tailwind(), react()],
   vite: {
     resolve: {
