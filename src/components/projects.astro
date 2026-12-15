@@ -10,6 +10,15 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "Dubai Property Market Dashboard",
+    description:
+      "Interactive Streamlit dashboard of 573,088 Dubai flat and villa sales (2023 to 2026), built with DuckDB SQL and Plotly. Its \"Ask the data\" assistant uses an LLM (Groq) to turn plain-English questions into read-only SQL. Data: Dubai Land Department via Dubai Data; not affiliated with DLD.",
+    image: "/project-dashboard.webp",
+    link: "https://github.com/AmmarZuhairBatah/dubai-property-dashboard",
+    preview: "https://dubai-property-az.streamlit.app/",
+    status: "Live",
+  },
+  {
     title: "Optimising LLM Outputs via Prompt Engineering",
     description:
       "Honours dissertation: an automated Python pipeline benchmarking zero-shot, few-shot and chain-of-thought prompts on Llama-3.1-8B, plus a 12-person human evaluation. Few-shot won (30% vs 23% and 24%), and answer extraction proved as important as the prompt itself.",
@@ -30,13 +39,6 @@ const projects: Project[] = [
     description:
       "A retrieval-augmented generation app that answers questions about your own documents.",
     image: "/project-rag.webp",
-    status: "Coming soon",
-  },
-  {
-    title: "AI Automation Workflow",
-    description:
-      "An LLM-powered workflow that automates a repetitive task such as email triage or report generation.",
-    image: "/project-automation.webp",
     status: "Coming soon",
   },
 ];
