@@ -1,3 +1,5 @@
 # robots.txt for https://ammarzuhairbatah.github.io
 User-agent: *
 Allow: /
+
+Sitemap: https://ammarzuhairbatah.github.io/sitemap.xml

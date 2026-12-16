@@ -21,7 +21,7 @@ const projects: Project[] = [
   {
     title: "JobFit Agent: AI Job-Ad Screener",
     description:
-      "A Python AI agent (Groq gpt-oss-20b, 5 tools) that screens UAE job ads and drafts cover notes, with a live demo. I evaluated it on 15 held-out ads I labelled myself: it matched my decisions 60% of the time, while a single prompt reached 73% at a quarter of the cost. The honest result: the simpler design wins for this task.",
+      "A Python AI agent (Groq gpt-oss-20b, 5 tools) that screens UAE job ads, decides Apply or Skip and drafts cover notes. I tested it against a single-prompt baseline on 30 ads I labelled myself: both scored 93% on the 15 ads I tuned on, but on 15 held-out ads the single prompt scored 73% vs the agent's 60%, at about a quarter of the cost. The honest result: the simpler design wins for this task.",
     image: "/project-jobfit.webp",
     link: "https://github.com/AmmarZuhairBatah/jobFit-Agent",
     preview: "https://jobfit-agent-az.streamlit.app/",
@@ -64,7 +64,7 @@ const btn =
             <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
               <img
                 src={project.image}
-                alt={project.title}
+                alt={`Screenshot of ${project.title}`}
                 width="1200"
                 height="800"
                 loading="lazy"
@@ -96,6 +96,7 @@ const btn =
                       viewBox="0 0 24 24"
                       fill="currentColor"
                       class="size-7"
+                      aria-hidden="true"
                     >
                       <path d="M24 12L18.3431 17.6569L16.9289 16.2426L21.1716 12L16.9289 7.75736L18.3431 6.34315L24 12ZM2.82843 12L7.07107 16.2426L5.65685 17.6569L0 12L5.65685 6.34315L7.07107 7.75736L2.82843 12ZM9.78845 21H7.66009L14.2116 3H16.3399L9.78845 21Z" />
                     </svg>
@@ -106,7 +107,11 @@ const btn =
                     target="_blank"
                     rel="noopener noreferrer"
                     href={project.preview}
-                    aria-label={`Open ${project.title}`}
+                    aria-label={
+                      project.preview.includes("github.com")
+                        ? `Write-up of ${project.title}`
+                        : `Live demo of ${project.title}`
+                    }
                     class={btn}
                   >
                     <svg
@@ -114,6 +119,7 @@ const btn =
                       viewBox="0 0 24 24"
                       fill="currentColor"
                       class="size-7"
+                      aria-hidden="true"
                     >
                       <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
                     </svg>
