@@ -21,7 +21,7 @@ const projects: Project[] = [
   {
     title: "JobFit Agent: AI Job-Ad Screener",
     description:
-      "A tool-using AI agent (Groq, Pydantic, Streamlit) that reads a job ad, checks it against my real skills and salary floor, decides Apply or Skip, and drafts a cover note that only claims skills I have. An evaluation against a single-prompt baseline on 30 hand-labelled ads is in progress.",
+      "A Python AI agent (Groq gpt-oss-20b, 5 tools) that screens UAE job ads and drafts cover notes, with a live demo. I evaluated it on 15 held-out ads I labelled myself: it matched my decisions 60% of the time, while a single prompt reached 73% at a quarter of the cost. The honest result: the simpler design wins for this task.",
     image: "/project-jobfit.webp",
     link: "https://github.com/AmmarZuhairBatah/jobFit-Agent",
     preview: "https://jobfit-agent-az.streamlit.app/",
