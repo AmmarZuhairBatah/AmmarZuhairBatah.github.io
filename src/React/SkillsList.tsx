@@ -47,9 +47,9 @@ const SkillsList = () => {
 
   return (
     <div className="text-left pt-3 md:pt-9">
-      <h3 className="text-[var(--white)] text-3xl md:text-4xl font-semibold md:mb-6">
+      <h2 className="text-[var(--white)] text-3xl md:text-4xl font-semibold md:mb-6">
         What I do
-      </h3>
+      </h2>
       <ul className="space-y-4 mt-4 text-lg">
         {Object.entries(skills).map(([category, items]) => (
           <li key={category} className="w-full">
@@ -57,7 +57,18 @@ const SkillsList = () => {
               onClick={() => toggleItem(category)}
               className="md:w-[400px] w-full bg-[#1414149c] rounded-2xl text-left hover:bg-opacity-80 transition-all border border-[var(--white-icon-tr)] cursor-pointer overflow-hidden"
             >
-              <div className="flex items-center gap-3 p-4">
+              <div
+                role="button"
+                tabIndex={0}
+                aria-expanded={openItem === category}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleItem(category);
+                  }
+                }}
+                className="flex items-center gap-3 p-4 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--sec)]"
+              >
                 {CategoryIcons[category as keyof typeof CategoryIcons]}
                 <div className="flex items-center gap-2 flex-grow justify-between">
                   <div className="min-w-0 max-w-[200px] md:max-w-none overflow-hidden">
@@ -87,10 +98,10 @@ const SkillsList = () => {
               >
                 <ul className="space-y-2 text-[var(--white-icon)] text-sm">
                   {items.map((item, index) => (
-                    <div key={index} className="flex items-center">
-                      <span className="pl-1">•</span>
-                      <li className="pl-3">{item}</li>
-                    </div>
+                    <li key={index} className="flex items-center">
+                      <span className="pl-1" aria-hidden="true">•</span>
+                      <span className="pl-3">{item}</span>
+                    </li>
                   ))}
                 </ul>
               </div>
