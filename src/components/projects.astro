@@ -10,6 +10,15 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "Lead Triage: AI Enquiry Automation (EN/AR)",
+    description:
+      "An n8n workflow that reads property enquiries in English or Arabic, sends them to a FastAPI service in Docker where an LLM (Groq) picks the intent, extracts name, phone, budget, area and bedrooms, and drafts a reply in the customer's language for a person to approve. On 30 held-out enquiries it got the whole lead right 73% of the time vs 37% for keyword rules (intent 97% vs 67%).",
+    image: "/project-leadtriage.webp",
+    link: "https://github.com/AmmarZuhairBatah/lead-triage",
+    preview: "https://lead-triage-gyz6.onrender.com/",
+    status: "Live demo",
+  },
+  {
     title: "Dubai Property Market Dashboard",
     description:
       "Interactive Streamlit dashboard of 573,088 Dubai flat and villa sales (2023 to 2026), built with DuckDB SQL and Plotly. Its \"Ask the data\" assistant uses an LLM (Groq) to turn plain-English questions into read-only SQL, and scored 23/25 on a hand-checked test. Data: Dubai Land Department via Dubai Data; not affiliated with DLD.",
